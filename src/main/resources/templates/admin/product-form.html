@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Thêm/Sửa sản phẩm</title>
+    <meta charset="UTF-8"/>
+</head>
+<body>
+<h1 th:text="${product.id != null ? 'Sửa sản phẩm' : 'Thêm sản phẩm'}"></h1>
+<form th:action="@{/admin/products/save}" th:object="${product}" method="post">
+    <input type="hidden" th:field="*{id}" />
+    <label>Tên:</label> <input type="text" th:field="*{name}" required/><br>
+    <label>Mô tả:</label> <textarea th:field="*{description}" rows="3" cols="40"></textarea><br>
+    <label>Giá:</label> <input type="number" th:field="*{price}" step="0.01" required/><br>
+    <label>Ảnh (url):</label> <input type="text" th:field="*{imageUrl}"/><br>
+    <label>Số lượng:</label> <input type="number" th:field="*{quantity}" min="0" required/><br>
+    <label>Loại:</label> <input type="text" th:field="*{category}"/><br>
+    <label>Trạng thái:</label>
+    <select th:field="*{available}">
+        <option th:value="true" th:text="'Còn bán'"></option>
+        <option th:value="false" th:text="'Ngừng bán'"></option>
+    </select><br>
+    <button type="submit">Lưu</button>
+</form>
+<a href="/admin/products">Quay lại</a>
+</body>
+</html>
