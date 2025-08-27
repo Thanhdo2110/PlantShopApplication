@@ -1,4 +1,4 @@
-package com.example.plantshopapplicant.controller;
+package com.example.plantshopapplicant.controller.admin;
 
 import com.example.plantshopapplicant.entity.Product;
 import com.example.plantshopapplicant.service.ProductService;

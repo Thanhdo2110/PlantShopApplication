@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Chi tiết đơn hàng</title>
+    <meta charset="UTF-8"/>
+</head>
+<body>
+<h1>Chi tiết đơn hàng #<span th:text="${order.id}"></span></h1>
+<p><strong>Khách hàng:</strong> <span th:text="${order.customerName}"></span></p>
+<p><strong>SĐT:</strong> <span th:text="${order.customerPhone}"></span></p>
+<p><strong>Địa chỉ:</strong> <span th:text="${order.customerAddress}"></span></p>
+<p><strong>Ghi chú:</strong> <span th:text="${order.note}"></span></p>
+<p><strong>Trạng thái:</strong> <span th:text="${order.status}"></span></p>
+<p><strong>Ngày đặt:</strong> <span th:text="${#temporals.format(order.orderDate, 'dd/MM/yyyy HH:mm')}"></span></p>
+<h2>Sản phẩm:</h2>
+<table border="1" cellpadding="5">
+    <tr>
+        <th>Tên</th>
+        <th>Giá</th>
+        <th>Số lượng</th>
+        <th>Thành tiền</th>
+    </tr>
+    <tr th:each="item : ${order.items}">
+        <td th:text="${item.product.name}"></td>
+        <td th:text="${item.price}"></td>
+        <td th:text="${item.quantity}"></td>
+        <td th:text="${item.price * item.quantity}"></td>
+    </tr>
+</table>
+<a href="/admin/orders">Quay lại danh sách</a>
+</body>
+</html>
